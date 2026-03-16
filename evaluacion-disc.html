@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación DISC - Informe PDA Profesional</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+body { font-family: 'Inter', sans-serif; }
+.disc-d { color: #DC2626; } .bg-disc-d { background-color: #DC2626; }
+.disc-i { color: #F59E0B; } .bg-disc-i { background-color: #F59E0B; }
+.disc-s { color: #10B981; } .bg-disc-s { background-color: #10B981; }
+.disc-c { color: #3B82F6; } .bg-disc-c { background-color: #3B82F6; }
+.border-disc-d { border-color: #DC2626; }
+.border-disc-i { border-color: #F59E0B; }
+.border-disc-s { border-color: #10B981; }
+.border-disc-c { border-color: #3B82F6; }
+.section { display: none; }
+.section.active { display: block; }
+.option-btn { transition: all 0.2s; }
+.option-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.option-btn.selected-most { background-color: #DBEAFE; border-color: #3B82F6; }
+.option-btn.selected-least { background-color: #FEE2E2; border-color: #EF4444; }
+.progress-bar { transition: width 0.5s ease; }
+.fade-in { animation: fadeIn 0.5s ease-in; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media print {
+  .no-print { display: none !important; }
+  .page-break { page-break-before: always; }
+  body { font-size: 11px; }
+  .print-compact { padding: 0.5rem !important; margin: 0.25rem 0 !important; }
+}
+</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+<!-- ==================== LANDING ==================== -->
+<div id="landing" class="section active">
+<div class="max-w-4xl mx-auto px-4 py-12">
+  <div class="text-center mb-12">
+    <div class="inline-flex items-center gap-2 bg-white rounded-full px-6 py-2 shadow mb-6">
+      <span class="w-3 h-3 rounded-full bg-disc-d"></span>
+      <span class="w-3 h-3 rounded-full bg-disc-i"></span>
+      <span class="w-3 h-3 rounded-full bg-disc-s"></span>
+      <span class="w-3 h-3 rounded-full bg-disc-c"></span>
+    </div>
+    <h1 class="text-4xl font-bold text-gray-900 mb-3">Evaluación DISC</h1>
+    <p class="text-lg text-gray-600 mb-2">Informe de Perfil Conductual tipo PDA</p>
+    <p class="text-sm text-gray-500">28 preguntas · ~10 minutos · Resultados inmediatos</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+    <div class="bg-white rounded-xl p-6 border-l-4 border-disc-d shadow-sm">
+      <h3 class="font-bold text-lg disc-d mb-1">D — Dominancia</h3>
+      <p class="text-gray-600 text-sm">Cómo responde a los retos y desafíos. Orientación a resultados, decisión y competitividad.</p>
+    </div>
+    <div class="bg-white rounded-xl p-6 border-l-4 border-disc-i shadow-sm">
+      <h3 class="font-bold text-lg disc-i mb-1">I — Influencia</h3>
+      <p class="text-gray-600 text-sm">Cómo se relaciona e influye en otros. Sociabilidad, entusiasmo y persuasión.</p>
+    </div>
+    <div class="bg-white rounded-xl p-6 border-l-4 border-disc-s shadow-sm">
+      <h3 class="font-bold text-lg disc-s mb-1">S — Estabilidad</h3>
+      <p class="text-gray-600 text-sm">Cómo maneja el ritmo y la consistencia. Paciencia, lealtad y trabajo en equipo.</p>
+    </div>
+    <div class="bg-white rounded-xl p-6 border-l-4 border-disc-c shadow-sm">
+      <h3 class="font-bold text-lg disc-c mb-1">C — Cumplimiento</h3>
+      <p class="text-gray-600 text-sm">Cómo aborda las reglas y procedimientos. Análisis, precisión y calidad.</p>
+    </div>
+  </div>
+
+  <div class="text-center">
+    <button onclick="showSection('assessment')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-10 py-4 rounded-xl text-lg shadow-lg hover:shadow-xl transition-all">
+      Comenzar Evaluación
+    </button>
+  </div>
+</div>
+</div>
+
+<!-- ==================== ASSESSMENT ==================== -->
+<div id="assessment" class="section">
+<div class="max-w-3xl mx-auto px-4 py-8">
+  <!-- User info form -->
+  <div id="userForm" class="bg-white rounded-xl shadow p-8 mb-8">
+    <h2 class="text-2xl font-bold text-gray-900 mb-6">Datos del Evaluado</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Nombre completo *</label>
+        <input id="userName" type="text" class="w-full border rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" required>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Cargo / Rol</label>
+        <input id="userRole" type="text" class="w-full border rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Empresa / Organización</label>
+        <input id="userOrg" type="text" class="w-full border rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+        <input id="userEmail" type="email" class="w-full border rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+      </div>
+    </div>
+    <button onclick="startQuestions()" class="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-8 py-3 rounded-lg transition-all">
+      Continuar al Cuestionario
+    </button>
+  </div>
+
+  <!-- Questions -->
+  <div id="questionsArea" class="hidden">
+    <!-- Progress -->
+    <div class="bg-white rounded-xl shadow p-4 mb-6 sticky top-0 z-10">
+      <div class="flex justify-between text-sm text-gray-600 mb-2">
+        <span>Pregunta <span id="currentQ">1</span> de 28</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-2">
+        <div id="progressFill" class="bg-indigo-600 h-2 rounded-full progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div id="questionCard" class="bg-white rounded-xl shadow p-8 fade-in">
+      <p class="text-sm text-gray-500 mb-2">Seleccione la opción que <strong>MÁS</strong> lo describe y la que <strong>MENOS</strong> lo describe</p>
+      <h3 id="qTitle" class="text-xl font-semibold text-gray-900 mb-6"></h3>
+      <div id="qOptions" class="space-y-3"></div>
+      <div class="flex justify-between mt-8">
+        <button id="prevBtn" onclick="prevQuestion()" class="px-6 py-2.5 border rounded-lg text-gray-600 hover:bg-gray-50 transition hidden">← Anterior</button>
+        <button id="nextBtn" onclick="nextQuestion()" class="px-6 py-2.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition disabled:opacity-50 ml-auto" disabled>Siguiente →</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== REPORT ==================== -->
+<div id="report" class="section">
+<div class="max-w-4xl mx-auto px-4 py-8" id="reportContent">
+  <!-- Report renders here via JS -->
+</div>
+</div>
+
+<script>
+// ========== QUESTIONS DATA (28 groups) ==========
+const questionGroups = [
+  {id:1,text:"En mi entorno laboral, yo tiendo a ser una persona que...",options:[{text:"Toma el control de las situaciones",dimension:"D"},{text:"Convence a los demás con entusiasmo",dimension:"I"},{text:"Escucha pacientemente a todos",dimension:"S"},{text:"Analiza los detalles cuidadosamente",dimension:"C"}]},
+  {id:2,text:"Cuando enfrento un nuevo desafío, generalmente...",options:[{text:"Actúo de inmediato para resolverlo",dimension:"D"},{text:"Busco colaborar con otros",dimension:"I"},{text:"Evalúo cómo afectará al equipo",dimension:"S"},{text:"Investigo toda la información disponible",dimension:"C"}]},
+  {id:3,text:"En reuniones de trabajo, usualmente yo...",options:[{text:"Dirijo la conversación hacia los resultados",dimension:"D"},{text:"Mantengo el ambiente animado y positivo",dimension:"I"},{text:"Apoyo las ideas del grupo",dimension:"S"},{text:"Cuestiono la lógica de las propuestas",dimension:"C"}]},
+  {id:4,text:"Mis compañeros me describirían como alguien...",options:[{text:"Decidido y competitivo",dimension:"D"},{text:"Carismático y optimista",dimension:"I"},{text:"Confiable y leal",dimension:"S"},{text:"Preciso y metódico",dimension:"C"}]},
+  {id:5,text:"Cuando hay un conflicto en el equipo, yo prefiero...",options:[{text:"Enfrentarlo directamente y resolverlo rápido",dimension:"D"},{text:"Mediar con diplomacia y buen humor",dimension:"I"},{text:"Buscar un compromiso que mantenga la armonía",dimension:"S"},{text:"Analizar las causas raíz del problema",dimension:"C"}]},
+  {id:6,text:"Lo que más me motiva en el trabajo es...",options:[{text:"Ganar y superar objetivos",dimension:"D"},{text:"El reconocimiento y la interacción social",dimension:"I"},{text:"La estabilidad y un ambiente armonioso",dimension:"S"},{text:"Hacer las cosas con la máxima calidad",dimension:"C"}]},
+  {id:7,text:"Cuando tengo que tomar una decisión importante...",options:[{text:"Decido rápido y asumo el riesgo",dimension:"D"},{text:"Consulto con personas de confianza",dimension:"I"},{text:"Me tomo el tiempo necesario para estar seguro",dimension:"S"},{text:"Recopilo datos y analizo todas las opciones",dimension:"C"}]},
+  {id:8,text:"En un proyecto nuevo, mi rol natural es...",options:[{text:"Liderar y establecer la dirección",dimension:"D"},{text:"Promover el proyecto y generar entusiasmo",dimension:"I"},{text:"Asegurar que el equipo esté bien coordinado",dimension:"S"},{text:"Planificar los detalles y controlar la calidad",dimension:"C"}]},
+  {id:9,text:"Bajo presión, yo tiendo a...",options:[{text:"Volverme más exigente y directo",dimension:"D"},{text:"Mantener el optimismo y buscar apoyo",dimension:"I"},{text:"Mantener la calma y seguir el proceso",dimension:"S"},{text:"Ser más cauteloso y verificar todo",dimension:"C"}]},
+  {id:10,text:"Mi estilo de comunicación se caracteriza por ser...",options:[{text:"Directo y al punto",dimension:"D"},{text:"Expresivo y entusiasta",dimension:"I"},{text:"Calmado y considerado",dimension:"S"},{text:"Preciso y detallado",dimension:"C"}]},
+  {id:11,text:"Cuando trabajo en equipo, yo valoro más...",options:[{text:"La eficiencia y los resultados",dimension:"D"},{text:"La creatividad y la colaboración",dimension:"I"},{text:"La armonía y el apoyo mutuo",dimension:"S"},{text:"La precisión y el cumplimiento",dimension:"C"}]},
+  {id:12,text:"Mi mayor fortaleza profesional es...",options:[{text:"Mi determinación para lograr metas",dimension:"D"},{text:"Mi capacidad de conectar con las personas",dimension:"I"},{text:"Mi consistencia y confiabilidad",dimension:"S"},{text:"Mi atención al detalle y calidad",dimension:"C"}]},
+  {id:13,text:"Ante el cambio, mi primera reacción es...",options:[{text:"Verlo como una oportunidad para mejorar",dimension:"D"},{text:"Entusiasmarme y compartirlo con otros",dimension:"I"},{text:"Evaluar cómo nos afectará antes de actuar",dimension:"S"},{text:"Analizar los riesgos cuidadosamente",dimension:"C"}]},
+  {id:14,text:"Para mí, el éxito profesional significa...",options:[{text:"Alcanzar posiciones de liderazgo e influencia",dimension:"D"},{text:"Ser reconocido y tener impacto en las personas",dimension:"I"},{text:"Tener estabilidad y relaciones sólidas",dimension:"S"},{text:"Ser reconocido por mi expertise y calidad",dimension:"C"}]},
+  {id:15,text:"Cuando doy retroalimentación, suelo ser...",options:[{text:"Directo y sin rodeos",dimension:"D"},{text:"Positivo y motivador",dimension:"I"},{text:"Gentil y considerado",dimension:"S"},{text:"Específico y basado en hechos",dimension:"C"}]},
+  {id:16,text:"Mi ambiente de trabajo ideal incluye...",options:[{text:"Retos constantes y autonomía",dimension:"D"},{text:"Interacción social y variedad",dimension:"I"},{text:"Rutinas claras y un equipo estable",dimension:"S"},{text:"Orden, estructura y estándares claros",dimension:"C"}]},
+  {id:17,text:"Cuando alguien no cumple con su trabajo, yo...",options:[{text:"Se lo digo directamente y exijo resultados",dimension:"D"},{text:"Trato de motivarlo y buscar soluciones juntos",dimension:"I"},{text:"Le ofrezco apoyo y tiempo para mejorar",dimension:"S"},{text:"Documento el problema y busco una solución sistemática",dimension:"C"}]},
+  {id:18,text:"En mi tiempo libre, prefiero...",options:[{text:"Actividades competitivas y desafiantes",dimension:"D"},{text:"Socializar y conocer gente nueva",dimension:"I"},{text:"Estar con familia y amigos cercanos",dimension:"S"},{text:"Actividades que requieran concentración y habilidad",dimension:"C"}]},
+  {id:19,text:"Mi manera de aprender algo nuevo es...",options:[{text:"Practicando directamente, aprender haciendo",dimension:"D"},{text:"Discutiendo y compartiendo ideas con otros",dimension:"I"},{text:"Siguiendo instrucciones paso a paso",dimension:"S"},{text:"Estudiando la teoría a fondo primero",dimension:"C"}]},
+  {id:20,text:"Lo que más me frustra en el trabajo es...",options:[{text:"La lentitud e ineficiencia",dimension:"D"},{text:"La falta de reconocimiento y el aislamiento",dimension:"I"},{text:"Los cambios bruscos y la falta de lealtad",dimension:"S"},{text:"Los errores por falta de planificación",dimension:"C"}]},
+  {id:21,text:"Cuando presento una idea, me enfoco en...",options:[{text:"Los resultados que se van a lograr",dimension:"D"},{text:"Cómo beneficiará a las personas",dimension:"I"},{text:"Cómo implementarla de forma gradual",dimension:"S"},{text:"Los datos y evidencia que la respaldan",dimension:"C"}]},
+  {id:22,text:"Mi forma de manejar el estrés es...",options:[{text:"Tomar acción inmediata sobre lo que puedo controlar",dimension:"D"},{text:"Hablar con alguien de confianza",dimension:"I"},{text:"Mantener mis rutinas y buscar estabilidad",dimension:"S"},{text:"Organizar y planificar para recuperar el control",dimension:"C"}]},
+  {id:23,text:"En negociaciones, mi estilo es...",options:[{text:"Firme y orientado a ganar",dimension:"D"},{text:"Persuasivo y buscando relación ganar-ganar",dimension:"I"},{text:"Paciente y buscando acuerdos armoniosos",dimension:"S"},{text:"Preparado con datos y argumentos sólidos",dimension:"C"}]},
+  {id:24,text:"Lo que más valoro en un líder es...",options:[{text:"Que sea decisivo y orientado a resultados",dimension:"D"},{text:"Que sea inspirador y accesible",dimension:"I"},{text:"Que sea justo y apoye a su equipo",dimension:"S"},{text:"Que sea competente y organizado",dimension:"C"}]},
+  {id:25,text:"Cuando cometo un error, yo...",options:[{text:"Lo corrijo rápidamente y sigo adelante",dimension:"D"},{text:"Lo reconozco abiertamente y pido ayuda",dimension:"I"},{text:"Me aseguro de no repetirlo en el futuro",dimension:"S"},{text:"Analizo qué salió mal para prevenir futuras fallas",dimension:"C"}]},
+  {id:26,text:"Mi contribución más valiosa al equipo es...",options:[{text:"Impulsar al equipo hacia las metas",dimension:"D"},{text:"Mantener la motivación y el espíritu de equipo",dimension:"I"},{text:"Ser el ancla estable en quien todos confían",dimension:"S"},{text:"Asegurar la calidad y el cumplimiento de estándares",dimension:"C"}]},
+  {id:27,text:"Cuando tengo que delegar una tarea...",options:[{text:"Doy instrucciones claras y espero resultados",dimension:"D"},{text:"Explico la visión y confío en las personas",dimension:"I"},{text:"Me aseguro de que la persona se sienta cómoda",dimension:"S"},{text:"Detallo exactamente cómo debe hacerse",dimension:"C"}]},
+  {id:28,text:"Mi filosofía de trabajo se resume en...",options:[{text:"Los resultados hablan por sí mismos",dimension:"D"},{text:"Juntos podemos lograr cosas increíbles",dimension:"I"},{text:"La constancia y el compromiso llevan al éxito",dimension:"S"},{text:"La excelencia está en los detalles",dimension:"C"}]}
+];
+
+// ========== STATE ==========
+let currentQuestion = 0;
+let answers = {}; // { groupId: { most: idx, least: idx } }
+
+// ========== NAVIGATION ==========
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function startQuestions() {
+  const name = document.getElementById('userName').value.trim();
+  if (!name) { alert('Por favor ingrese su nombre'); return; }
+  document.getElementById('userForm').classList.add('hidden');
+  document.getElementById('questionsArea').classList.remove('hidden');
+  renderQuestion();
+}
+
+// ========== QUESTION RENDERING ==========
+function renderQuestion() {
+  const g = questionGroups[currentQuestion];
+  document.getElementById('currentQ').textContent = currentQuestion + 1;
+  const pct = Math.round((currentQuestion / 28) * 100);
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('qTitle').textContent = g.text;
+  document.getElementById('prevBtn').classList.toggle('hidden', currentQuestion === 0);
+
+  const isLast = currentQuestion === 27;
+  document.getElementById('nextBtn').textContent = isLast ? 'Ver Resultados' : 'Siguiente →';
+
+  const ans = answers[g.id] || {};
+  const container = document.getElementById('qOptions');
+  container.innerHTML = '';
+
+  g.options.forEach((opt, idx) => {
+    const div = document.createElement('div');
+    div.className = 'option-btn border-2 rounded-xl p-4 cursor-pointer flex justify-between items-center ' +
+      (ans.most === idx ? 'selected-most' : ans.least === idx ? 'selected-least' : 'border-gray-200 hover:border-gray-300');
+    div.innerHTML = `
+      <span class="font-medium text-gray-800">${opt.text}</span>
+      <span class="flex gap-2">
+        <button onclick="event.stopPropagation();selectOption(${g.id},${idx},'most')" class="px-3 py-1 rounded-lg text-xs font-semibold transition ${ans.most===idx?'bg-blue-500 text-white':'bg-gray-100 text-gray-600 hover:bg-blue-100'}">+ MÁS</button>
+        <button onclick="event.stopPropagation();selectOption(${g.id},${idx},'least')" class="px-3 py-1 rounded-lg text-xs font-semibold transition ${ans.least===idx?'bg-red-500 text-white':'bg-gray-100 text-gray-600 hover:bg-red-100'}">− MENOS</button>
+      </span>`;
+    container.appendChild(div);
+  });
+
+  updateNextBtn();
+}
+
+function selectOption(gid, idx, type) {
+  if (!answers[gid]) answers[gid] = {};
+  const other = type === 'most' ? 'least' : 'most';
+  if (answers[gid][other] === idx) delete answers[gid][other];
+  answers[gid][type] = idx;
+  renderQuestion();
+}
+
+function updateNextBtn() {
+  const g = questionGroups[currentQuestion];
+  const a = answers[g.id];
+  const valid = a && a.most !== undefined && a.least !== undefined && a.most !== a.least;
+  document.getElementById('nextBtn').disabled = !valid;
+}
+
+function nextQuestion() {
+  if (currentQuestion < 27) { currentQuestion++; renderQuestion(); }
+  else generateReport();
+}
+function prevQuestion() {
+  if (currentQuestion > 0) { currentQuestion--; renderQuestion(); }
+}
+
+// ========== SCORING ENGINE ==========
+function calculateProfile() {
+  const mostCounts = {D:0,I:0,S:0,C:0};
+  const leastCounts = {D:0,I:0,S:0,C:0};
+  const dims = ['D','I','S','C'];
+
+  for (const g of questionGroups) {
+    const a = answers[g.id];
+    if (!a) continue;
+    mostCounts[g.options[a.most].dimension]++;
+    leastCounts[g.options[a.least].dimension]++;
+  }
+
+  const total = 28;
+  const natural = {}, adapted = {}, difference = {};
+  for (const d of dims) {
+    natural[d] = Math.round((mostCounts[d] / total) * 100);
+    adapted[d] = Math.round(((total - leastCounts[d]) / total) * 100);
+    difference[d] = Math.abs(natural[d] - adapted[d]);
+  }
+
+  const transform = v => { const n = v/100; return Math.round((1/(1+Math.exp(-6*(n-0.25))))*100); };
+  const intensityLevel = {};
+  for (const d of dims) intensityLevel[d] = transform(natural[d]);
+
+  const sorted = [...dims].sort((a,b) => intensityLevel[b] - intensityLevel[a]);
+  const dominantStyle = sorted[0], secondaryStyle = sorted[1];
+
+  const high = d => intensityLevel[d] >= 60;
+  const low = d => intensityLevel[d] < 40;
+  let profilePattern = `${dominantStyle}${secondaryStyle} - Patrón Mixto`;
+  if (high('D')&&high('I')&&low('S')&&low('C')) profilePattern='Promotor';
+  else if (high('D')&&low('I')&&low('S')&&high('C')) profilePattern='Director';
+  else if (high('D')&&low('I')&&low('S')&&low('C')) profilePattern='Orientado a Resultados';
+  else if (low('D')&&high('I')&&high('S')&&low('C')) profilePattern='Consejero';
+  else if (low('D')&&high('I')&&low('S')&&low('C')) profilePattern='Comunicador';
+  else if (low('D')&&low('I')&&high('S')&&high('C')) profilePattern='Coordinador';
+  else if (low('D')&&low('I')&&high('S')&&low('C')) profilePattern='Especialista';
+  else if (low('D')&&low('I')&&low('S')&&high('C')) profilePattern='Analista';
+  else if (high('D')&&high('I')) profilePattern='Creativo';
+  else if (high('I')&&high('S')) profilePattern='Facilitador';
+  else if (high('S')&&high('C')) profilePattern='Planificador';
+  else if (high('D')&&high('C')) profilePattern='Perfeccionista';
+
+  const totalDiff = dims.reduce((s,d) => s + difference[d], 0);
+  const consistencyIndex = Math.max(0, Math.round(100 - totalDiff * 0.8));
+
+  return { natural, adapted, difference, dominantStyle, secondaryStyle, profilePattern, intensityLevel, consistencyIndex };
+}
+
+// ========== PROFILE DESCRIPTIONS ==========
+function getDescriptions(profile) {
+  const descs = {
+    DI:{generalDescription:"Usted presenta un perfil orientado a la acción y a la influencia social. Es una persona que busca resultados de forma rápida y eficiente, mientras mantiene relaciones interpersonales activas y entusiastas. Su combinación de determinación y carisma le permite liderar equipos hacia objetivos ambiciosos.",strengths:["Liderazgo carismático y orientado a resultados","Capacidad para motivar y movilizar equipos","Toma de decisiones rápida y asertiva","Visión estratégica con habilidad para comunicarla","Alta energía y dinamismo en el trabajo","Capacidad de negociación y persuasión"],areasForDevelopment:["Puede ser impaciente con procesos detallados","Tendencia a asumir riesgos sin análisis profundo","Necesita desarrollar mayor escucha activa","Puede pasar por alto los sentimientos de otros","Beneficiaría de mayor atención al seguimiento"],communicationStyle:"Comunicación directa, enérgica y persuasiva. Prefiere conversaciones rápidas y orientadas a soluciones.",leadershipStyle:"Líder visionario y carismático. Inspira a su equipo con entusiasmo y los impulsa hacia metas ambiciosas.",decisionMaking:"Toma decisiones rápidas basadas en intuición y visión general. Prefiere actuar y ajustar sobre la marcha.",underPressure:"Bajo presión, puede volverse más autoritario y exigente. Su capacidad de liderazgo natural emerge en crisis.",motivators:["Nuevos desafíos y proyectos ambiciosos","Reconocimiento público por logros","Libertad para tomar decisiones","Oportunidades de crecimiento","Interacción social y networking"],idealEnvironment:["Ambiente dinámico y competitivo","Libertad para innovar","Metas claras con autonomía","Interacción frecuente con personas","Cultura de reconocimiento"],behavioralTendencies:"Tiende a ser enérgico, expresivo y orientado hacia la acción. Se mueve rápidamente entre tareas y busca nuevas oportunidades.",teamRole:"Asume naturalmente el rol de líder o promotor de ideas. Motiva al grupo y genera entusiasmo."},
+    DS:{generalDescription:"Usted combina la determinación y orientación a resultados con estabilidad y persistencia. Busca alcanzar metas ambiciosas de manera consistente y confiable.",strengths:["Perseverancia excepcional","Balance entre acción y estabilidad","Liderazgo consistente","Determinación sostenida","Confiabilidad en entregas","Manejo de proyectos a largo plazo"],areasForDevelopment:["Puede resistirse a cambios inesperados","Tendencia a la obstinación","Necesita mayor flexibilidad","Puede ser poco expresivo emocionalmente","Mayor apertura a la innovación"],communicationStyle:"Comunicación directa pero medida. Prefiere datos concretos y planificación clara.",leadershipStyle:"Líder firme y confiable. Establece dirección clara y mantiene el curso con consistencia.",decisionMaking:"Decide de manera determinada después de evaluar factores clave.",underPressure:"Se vuelve más controlador y rígido. Tiende a aferrarse a su plan original.",motivators:["Metas claras y alcanzables","Estabilidad con progreso","Control sobre su entorno","Reconocimiento por consistencia","Proyectos de largo plazo"],idealEnvironment:["Estructura clara con autonomía","Expectativas bien definidas","Ambiente estable orientado a resultados","Oportunidades para demostrar competencia","Equipo confiable"],behavioralTendencies:"Combina urgencia por resultados con paciencia para el proceso. Es metódico, persistente y confiable.",teamRole:"Es el ancla que mantiene al grupo enfocado y avanzando consistentemente."},
+    DC:{generalDescription:"Perfil orientado a resultados y calidad. Exigente consigo mismo y con los demás, busca la excelencia combinando ambición con rigor analítico.",strengths:["Estándares de calidad excepcionales","Pensamiento estratégico disciplinado","Análisis riguroso","Independencia y autosuficiencia","Resultados con atención al detalle","Resolución de problemas complejos"],areasForDevelopment:["Puede ser excesivamente crítico","Tendencia al perfeccionismo","Necesita mayor empatía","Puede ser inflexible","Mayor delegación"],communicationStyle:"Comunicación directa, lógica y basada en datos.",leadershipStyle:"Líder exigente orientado a la excelencia. Establece estándares altos.",decisionMaking:"Decisiones basadas en análisis exhaustivo y datos concretos.",underPressure:"Más exigente y perfeccionista. Tiende a microgestionar.",motivators:["Desafíos intelectuales","Estándares de excelencia","Autonomía","Reconocimiento por competencia","Mejorar sistemas"],idealEnvironment:["Altos estándares profesionales","Recursos para análisis","Tiempo para calidad","Poca política","Valoración del conocimiento"],behavioralTendencies:"Analítico, directo y orientado a la calidad. Trabaja con precisión y determinación.",teamRole:"Aporta rigor analítico y estándares de calidad al equipo."},
+    ID:{generalDescription:"Perfil altamente sociable y orientado a la influencia, complementado con determinación. Naturalmente carismático, conecta fácilmente con otros y los moviliza hacia objetivos comunes.",strengths:["Excelentes habilidades de comunicación","Capacidad de inspirar a otros","Networking natural","Creatividad en resolución de problemas","Adaptabilidad social","Entusiasmo contagioso"],areasForDevelopment:["Puede perder foco por entusiasmo","Demasiados compromisos","Necesita mayor seguimiento","Puede evitar confrontaciones","Mayor análisis antes de actuar"],communicationStyle:"Comunicación expresiva, entusiasta y persuasiva.",leadershipStyle:"Líder inspirador y participativo. Crea ambientes energéticos.",decisionMaking:"Decisiones basadas en intuición e impacto relacional.",underPressure:"Puede volverse desorganizado y emocional.",motivators:["Reconocimiento social","Proyectos creativos","Trabajo en equipo","Libertad y flexibilidad","Variedad"],idealEnvironment:["Ambiente social y colaborativo","Flexibilidad y dinamismo","Oportunidades para presentar","Cultura de reconocimiento","Variedad de proyectos"],behavioralTendencies:"Expresivo, sociable y orientado a las personas. Genera energía en los grupos.",teamRole:"Comunicador y motivador natural. Mantiene la moral alta y aporta creatividad."},
+    IS:{generalDescription:"Perfil orientado a las personas, combinando sociabilidad con empatía y estabilidad. Valora las relaciones humanas y crea ambientes armoniosos.",strengths:["Empatía excepcional","Ambientes de confianza","Escucha activa","Paciencia y apoyo","Mediación de conflictos","Lealtad y compromiso"],areasForDevelopment:["Dificultad con retroalimentación negativa","Prioriza relaciones sobre resultados","Necesita más asertividad","Evita confrontaciones","Absorbe estrés ajeno"],communicationStyle:"Comunicación cálida, empática y centrada en las personas.",leadershipStyle:"Líder servicial y facilitador. Crea ambientes inclusivos.",decisionMaking:"Considera el impacto en las personas. Busca consenso.",underPressure:"Puede volverse pasivo. Internaliza el estrés.",motivators:["Relaciones significativas","Armonía","Ayudar a otros","Estabilidad","Reconocimiento por contribución"],idealEnvironment:["Ambiente cálido y colaborativo","Relaciones cercanas","Estabilidad","Cultura de apoyo","Tiempo para relaciones"],behavioralTendencies:"Cálido, paciente y genuinamente interesado en los demás.",teamRole:"Cohesionador y facilitador. Mantiene relaciones saludables."},
+    IC:{generalDescription:"Combina habilidades sociales con enfoque analítico. Puede conectar con otros mientras mantiene altos estándares de trabajo.",strengths:["Comunicación de información técnica","Balance sociabilidad-análisis","Creatividad fundamentada","Versatilidad","Detalle con perspectiva humana","Persuasión basada en evidencia"],areasForDevelopment:["Tensión entre espontaneidad y control","Sobre-análisis en situaciones sociales","Inconsistencia de enfoque","Indecisión entre actuar y analizar","Mayor enfoque en prioridades"],communicationStyle:"Comunicación articulada y adaptable. Combina datos con narrativas.",leadershipStyle:"Líder comunicativo y orientado a calidad.",decisionMaking:"Balancea datos con impacto en personas.",underPressure:"Oscila entre actuar impulsivamente y sobre-analizar.",motivators:["Proyectos creativos y analíticos","Reconocimiento dual","Aprendizaje continuo","Variedad con estructura","Impacto positivo"],idealEnvironment:["Competencia y relaciones valoradas","Presentar ideas","Aprendizaje colaborativo","Balance individual-grupal","Calidad con buen ambiente"],behavioralTendencies:"Alterna entre sociabilidad y trabajo enfocado analítico.",teamRole:"Puente entre lo técnico y lo humano. Facilita comunicación de ideas complejas."},
+    SD:{generalDescription:"Combina estabilidad y persistencia con determinación. Persona confiable que trabaja consistentemente hacia objetivos con enfoque metódico pero firme.",strengths:["Consistencia excepcional","Persistencia ante obstáculos","Balance paciencia-acción","Lealtad y compromiso","Enfoque a largo plazo","Estabilidad emocional"],areasForDevelopment:["Resistente a cambios rápidos","Rigidez de método","Mayor flexibilidad","Lento para iniciar","Mayor apertura a innovación"],communicationStyle:"Comunicación calmada, firme y directa.",leadershipStyle:"Líder consistente y confiable. Lidera con ejemplo.",decisionMaking:"Deliberado y cuidadoso. Actúa con firmeza una vez que decide.",underPressure:"Se aferra a lo conocido. Mantiene calma exterior.",motivators:["Estabilidad con propósito","Resultados a largo plazo","Reconocimiento por lealtad","Rutinas efectivas","Control de ritmo"],idealEnvironment:["Estable con dirección clara","Cambios graduales","Reconocimiento por dedicación","Equipo comprometido","Tareas bien definidas"],behavioralTendencies:"Constante, determinado y metódico. Trabaja de manera consistente y confiable.",teamRole:"Pilar de estabilidad y consistencia en el equipo."},
+    SI:{generalDescription:"Perfil orientado a relaciones y estabilidad. Persona cálida, paciente y genuinamente interesada en crear conexiones significativas.",strengths:["Excelentes relaciones interpersonales","Paciencia excepcional","Ambientes armoniosos","Lealtad a las personas","Escucha empática","Trabajo en equipo ejemplar"],areasForDevelopment:["Dificultad para confrontar","Evita conflictos","Demasiado complaciente","Necesita asertividad","Resiste cambios que afecten relaciones"],communicationStyle:"Comunicación cálida, amigable y no confrontativa.",leadershipStyle:"Líder facilitador y democrático. Crea consenso.",decisionMaking:"Busca bienestar de todos. Prefiere consenso.",underPressure:"Más pasivo y complaciente. Internaliza estrés.",motivators:["Relaciones armoniosas","Ambiente cálido","Estabilidad","Reconocimiento por contribución","Ayudar a otros"],idealEnvironment:["Ambiente familiar","Relaciones estables","Cambios graduales","Cultura de apoyo","Confianza"],behavioralTendencies:"Naturalmente cálido, paciente y orientado al equipo.",teamRole:"Cohesionador que mantiene relaciones y ambiente positivo."},
+    SC:{generalDescription:"Perfil orientado a calidad y estabilidad. Persona metódica, paciente y comprometida con la excelencia en ambientes estructurados.",strengths:["Atención al detalle excepcional","Consistencia en calidad","Paciencia para tareas complejas","Seguimiento de procesos","Trabajo organizado","Estabilidad profesional"],areasForDevelopment:["Excesivamente cauteloso","Resistencia al cambio","Mayor asertividad","Lento en decisiones","Mayor apertura a improvisación"],communicationStyle:"Comunicación reservada, precisa y factual.",leadershipStyle:"Líder técnico orientado a procesos.",decisionMaking:"Cauteloso y bien fundamentado. Analiza antes de actuar.",underPressure:"Más rígido y detallista. Puede paralizarse por análisis.",motivators:["Estándares de calidad","Ambiente estable","Competencia técnica","Tiempo para calidad","Procesos definidos"],idealEnvironment:["Estructurado y organizado","Expectativas claras","Tiempo para detalle","Estabilidad","Competencia valorada"],behavioralTendencies:"Metódico, paciente y orientado a la calidad.",teamRole:"Garante de calidad y consistencia en el equipo."},
+    CD:{generalDescription:"Perfil analítico orientado a resultados. Combina rigor analítico con determinación. Busca excelencia a través de enfoque sistemático.",strengths:["Análisis riguroso","Determinación por altos estándares","Pensamiento estratégico","Independencia","Resolución de problemas complejos","Mejora continua"],areasForDevelopment:["Excesivamente crítico","Tendencia al perfeccionismo","Mayor calidez interpersonal","Inflexibilidad","Mayor colaboración"],communicationStyle:"Comunicación precisa, directa y basada en datos.",leadershipStyle:"Líder exigente basado en competencia.",decisionMaking:"Análisis exhaustivo. Fundamenta con evidencia.",underPressure:"Más analítico y controlador. Puede microgestionar.",motivators:["Desafíos analíticos","Autonomía metodológica","Excelencia","Datos y recursos","Competencia reconocida"],idealEnvironment:["Altos estándares","Autonomía para análisis","Meritocracia","Procesos optimizables","Mínima política"],behavioralTendencies:"Analítico, preciso y determinado. Busca excelencia sistemática.",teamRole:"Aporta rigor, estándares y enfoque en resultados."},
+    CI:{generalDescription:"Combina habilidades analíticas con sociabilidad. Puede profundizar en detalles y presentar hallazgos de manera accesible.",strengths:["Comunicar información compleja","Balance análisis-creatividad","Versatilidad profesional","Detalle con perspectiva humana","Investigación y presentación","Adaptabilidad intelectual"],areasForDevelopment:["Conflicto precisión vs espontaneidad","Indecisión análisis vs acción","Mayor consistencia","Dispersión de intereses","Enfoque en prioridades"],communicationStyle:"Articulada y adaptable. Alterna entre detalle y conversación informal.",leadershipStyle:"Competencia técnica con habilidades interpersonales.",decisionMaking:"Equilibra datos con perspectiva humana.",underPressure:"Oscila entre sobre-análisis y búsqueda de validación.",motivators:["Investigación y comunicación","Reconocimiento intelectual y social","Aprendizaje","Enseñar y compartir","Calidad con relaciones"],idealEnvironment:["Cultura de aprendizaje","Balance individual-colaborativo","Calidad con buen ambiente","Presentar ideas","Variedad intelectual"],behavioralTendencies:"Alterna entre análisis profundo y sociabilidad activa.",teamRole:"Traductor entre lo técnico y lo humano."},
+    CS:{generalDescription:"Perfil orientado a calidad y estabilidad. Metódico, paciente y comprometido con la excelencia.",strengths:["Atención al detalle","Consistencia","Trabajo metódico prolongado","Seguimiento de procesos","Estabilidad emocional","Compromiso con calidad"],areasForDevelopment:["Excesivamente cauteloso","Resistencia al cambio","Mayor asertividad","Lento para actuar","Mayor toma de riesgos"],communicationStyle:"Reservada, precisa y bien organizada.",leadershipStyle:"Técnico y estable. Procesos claros.",decisionMaking:"Muy cauteloso. Analiza exhaustivamente.",underPressure:"Se paraliza por sobre-análisis o se aferra a procedimientos.",motivators:["Excelencia técnica","Estabilidad","Trabajo detallado","Procesos definidos","Calidad reconocida"],idealEnvironment:["Estructurado y predecible","Expectativas estables","Calidad sobre velocidad","Concentración","Cambios mínimos"],behavioralTendencies:"Meticuloso, paciente y orientado a la calidad.",teamRole:"Guardián de calidad y procesos."}
+  };
+
+  const key = profile.dominantStyle + profile.secondaryStyle;
+  const rev = profile.secondaryStyle + profile.dominantStyle;
+  return descs[key] || descs[rev] || descs.DI;
+}
+
+// ========== ENERGY BALANCE ==========
+function getEnergy(profile) {
+  const il = profile.intensityLevel;
+  return {
+    taskOriented: Math.round((il.D + il.C) / 2),
+    peopleOriented: Math.round((il.I + il.S) / 2),
+    fastPaced: Math.round((il.D + il.I) / 2),
+    moderatePaced: Math.round((il.S + il.C) / 2)
+  };
+}
+
+// ========== SVG CHART GENERATORS ==========
+function radarSVG(il) {
+  const dims = ['D','I','S','C'];
+  const colors = {D:'#DC2626',I:'#F59E0B',S:'#10B981',C:'#3B82F6'};
+  const labels = {D:'Dominancia',I:'Influencia',S:'Estabilidad',C:'Cumplimiento'};
+  const cx=150, cy=150, r=110;
+  const angles = [270,0,90,180].map(a=>a*Math.PI/180);
+
+  let gridLines = '';
+  for (let i=1; i<=4; i++) {
+    const gr = r*i/4;
+    gridLines += `<circle cx="${cx}" cy="${cy}" r="${gr}" fill="none" stroke="#e5e7eb" stroke-width="1"/>`;
+  }
+  let axisLines = '';
+  angles.forEach(a => {
+    axisLines += `<line x1="${cx}" y1="${cy}" x2="${cx+r*Math.cos(a)}" y2="${cy+r*Math.sin(a)}" stroke="#d1d5db" stroke-width="1"/>`;
+  });
+
+  const pts = dims.map((d,i) => {
+    const val = il[d]/100*r;
+    return `${cx+val*Math.cos(angles[i])},${cy+val*Math.sin(angles[i])}`;
+  }).join(' ');
+
+  let labelsSvg = '';
+  dims.forEach((d,i) => {
+    const lx = cx + (r+25)*Math.cos(angles[i]);
+    const ly = cy + (r+25)*Math.sin(angles[i]);
+    labelsSvg += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" fill="${colors[d]}" font-weight="700" font-size="13">${labels[d]}</text>`;
+    labelsSvg += `<text x="${lx}" y="${ly+15}" text-anchor="middle" fill="${colors[d]}" font-size="11">${il[d]}%</text>`;
+  });
+
+  return `<svg viewBox="0 0 300 300" class="w-full max-w-xs mx-auto">${gridLines}${axisLines}<polygon points="${pts}" fill="rgba(99,102,241,0.15)" stroke="#6366F1" stroke-width="2.5"/>${labelsSvg}</svg>`;
+}
+
+function barsSVG(il) {
+  const dims = [{k:'D',l:'Dominancia',c:'#DC2626'},{k:'I',l:'Influencia',c:'#F59E0B'},{k:'S',l:'Estabilidad',c:'#10B981'},{k:'C',l:'Cumplimiento',c:'#3B82F6'}];
+  let bars = '';
+  dims.forEach((d,i) => {
+    const y = i*50+10;
+    const w = il[d.k]/100*220;
+    bars += `<text x="0" y="${y+12}" fill="#374151" font-size="12" font-weight="600">${d.l}</text>`;
+    bars += `<rect x="110" y="${y}" width="220" height="24" rx="4" fill="#f3f4f6"/>`;
+    bars += `<rect x="110" y="${y}" width="${w}" height="24" rx="4" fill="${d.c}"/>`;
+    bars += `<text x="${115+w}" y="${y+16}" fill="${w>30?'white':'#374151'}" font-size="12" font-weight="600" dx="${w>30?-35:5}">${il[d.k]}%</text>`;
+  });
+  return `<svg viewBox="0 0 340 220" class="w-full max-w-md mx-auto">${bars}</svg>`;
+}
+
+function comparisonBarsSVG(natural, adapted) {
+  const dims = [{k:'D',l:'D',c:'#DC2626'},{k:'I',l:'I',c:'#F59E0B'},{k:'S',l:'S',c:'#10B981'},{k:'C',l:'C',c:'#3B82F6'}];
+  let bars = '';
+  dims.forEach((d,i) => {
+    const y = i*55+5;
+    const wn = natural[d.k]/100*180;
+    const wa = adapted[d.k]/100*180;
+    bars += `<text x="0" y="${y+18}" fill="${d.c}" font-size="14" font-weight="700">${d.l}</text>`;
+    bars += `<rect x="25" y="${y}" width="180" height="12" rx="3" fill="#f3f4f6"/>`;
+    bars += `<rect x="25" y="${y}" width="${wn}" height="12" rx="3" fill="${d.c}" opacity="0.9"/>`;
+    bars += `<text x="210" y="${y+11}" fill="#374151" font-size="10">${natural[d.k]}%</text>`;
+    bars += `<rect x="25" y="${y+16}" width="180" height="12" rx="3" fill="#f3f4f6"/>`;
+    bars += `<rect x="25" y="${y+16}" width="${wa}" height="12" rx="3" fill="${d.c}" opacity="0.4"/>`;
+    bars += `<text x="210" y="${y+27}" fill="#6b7280" font-size="10">${adapted[d.k]}%</text>`;
+  });
+  return `<svg viewBox="0 0 240 230" class="w-full max-w-sm mx-auto">${bars}
+    <rect x="25" y="225" width="12" height="8" rx="2" fill="#6366F1" opacity="0.9"/><text x="42" y="233" font-size="9" fill="#374151">Natural</text>
+    <rect x="95" y="225" width="12" height="8" rx="2" fill="#6366F1" opacity="0.4"/><text x="112" y="233" font-size="9" fill="#6b7280">Adaptado</text>
+  </svg>`;
+}
+
+// ========== GENERATE REPORT ==========
+function generateReport() {
+  const profile = calculateProfile();
+  const desc = getDescriptions(profile);
+  const energy = getEnergy(profile);
+  const name = document.getElementById('userName').value.trim();
+  const role = document.getElementById('userRole').value.trim();
+  const org = document.getElementById('userOrg').value.trim();
+  const date = new Date().toLocaleDateString('es-ES', {year:'numeric',month:'long',day:'numeric'});
+  const il = profile.intensityLevel;
+  const dimNames = {D:'Dominancia',I:'Influencia',S:'Estabilidad',C:'Cumplimiento'};
+  const dimColors = {D:'disc-d',I:'disc-i',S:'disc-s',C:'disc-c'};
+
+  const consistencyLabel = profile.consistencyIndex >= 80 ? 'Alta consistencia' : profile.consistencyIndex >= 60 ? 'Consistencia moderada' : 'Baja consistencia';
+  const consistencyColor = profile.consistencyIndex >= 80 ? 'text-green-600' : profile.consistencyIndex >= 60 ? 'text-yellow-600' : 'text-red-600';
+
+  const interactionGuide = [
+    {type:'Perfil D (Dominancia)',tip:'Sea directo y vaya al punto. Presente opciones y déjeles decidir. Enfóquese en resultados.',icon:'🔴'},
+    {type:'Perfil I (Influencia)',tip:'Sea entusiasta y social. Dé reconocimiento. Evite demasiados detalles técnicos.',icon:'🟡'},
+    {type:'Perfil S (Estabilidad)',tip:'Sea paciente y cálido. Dé tiempo para adaptarse a cambios. Muestre sinceridad.',icon:'🟢'},
+    {type:'Perfil C (Cumplimiento)',tip:'Presente datos y evidencia. Sea preciso. Dé tiempo para análisis.',icon:'🔵'}
+  ];
+
+  document.getElementById('reportContent').innerHTML = `
+  <!-- Header -->
+  <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-8 text-white mb-8 shadow-xl">
+    <div class="flex justify-between items-start">
+      <div>
+        <p class="text-indigo-200 text-sm font-medium mb-1">INFORME DE PERFIL CONDUCTUAL</p>
+        <h1 class="text-3xl font-bold mb-1">${name}</h1>
+        ${role ? `<p class="text-indigo-200">${role}${org ? ' · '+org : ''}</p>` : ''}
+      </div>
+      <div class="text-right">
+        <div class="inline-flex items-center gap-1 bg-white/20 rounded-full px-4 py-1.5 mb-2">
+          <span class="w-2 h-2 rounded-full" style="background:#DC2626"></span>
+          <span class="w-2 h-2 rounded-full" style="background:#F59E0B"></span>
+          <span class="w-2 h-2 rounded-full" style="background:#10B981"></span>
+          <span class="w-2 h-2 rounded-full" style="background:#3B82F6"></span>
+          <span class="text-sm font-semibold ml-1">DISC</span>
+        </div>
+        <p class="text-indigo-200 text-sm">${date}</p>
+      </div>
+    </div>
+    <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3">
+      ${['D','I','S','C'].map(d=>`<div class="bg-white/10 rounded-xl p-3 text-center"><p class="text-2xl font-bold">${il[d]}%</p><p class="text-xs text-indigo-200">${dimNames[d]}</p></div>`).join('')}
+    </div>
+    <div class="mt-4 bg-white/10 rounded-xl p-4 text-center">
+      <p class="text-sm text-indigo-200">Patrón de Perfil</p>
+      <p class="text-xl font-bold">${profile.profilePattern}</p>
+      <p class="text-sm text-indigo-200 mt-1">Estilo dominante: <strong>${dimNames[profile.dominantStyle]}</strong> · Secundario: <strong>${dimNames[profile.secondaryStyle]}</strong></p>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="flex gap-3 mb-8 no-print">
+    <button onclick="window.print()" class="bg-white border px-5 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50 font-medium shadow-sm">🖨️ Imprimir / PDF</button>
+    <button onclick="showSection('landing');currentQuestion=0;answers={}" class="bg-white border px-5 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50 font-medium shadow-sm">🔄 Nueva Evaluación</button>
+  </div>
+
+  <!-- Resumen Ejecutivo -->
+  <div class="bg-white rounded-xl shadow p-8 mb-6 print-compact">
+    <h2 class="text-xl font-bold text-gray-900 mb-4 border-b pb-2">📋 Resumen Ejecutivo</h2>
+    <p class="text-gray-700 leading-relaxed mb-6">${desc.generalDescription}</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>${radarSVG(il)}</div>
+      <div>${barsSVG(il)}</div>
+    </div>
+  </div>
+
+  <!-- Perfil Natural vs Adaptado -->
+  <div class="bg-white rounded-xl shadow p-8 mb-6 print-compact page-break">
+    <h2 class="text-xl font-bold text-gray-900 mb-4 border-b pb-2">🔄 Perfil Natural vs. Adaptado</h2>
+    <p class="text-gray-600 text-sm mb-4">El <strong>perfil natural</strong> refleja su comportamiento espontáneo ("Yo soy"). El <strong>perfil adaptado</strong> muestra cómo ajusta su conducta al entorno ("Yo debería ser").</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>${comparisonBarsSVG(profile.natural, profile.adapted)}</div>
+      <div>
+        <div class="bg-gray-50 rounded-xl p-5">
+          <h4 class="font-semibold text-gray-900 mb-3">Índice de Consistencia</h4>
+          <div class="flex items-center gap-4 mb-3">
+            <div class="text-3xl font-bold ${consistencyColor}">${profile.consistencyIndex}%</div>
+            <span class="text-sm ${consistencyColor} font-medium">${consistencyLabel}</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-3 mb-3">
+            <div class="h-3 rounded-full transition-all" style="width:${profile.consistencyIndex}%;background:${profile.consistencyIndex>=80?'#10B981':profile.consistencyIndex>=60?'#F59E0B':'#EF4444'}"></div>
+          </div>
+          <p class="text-xs text-gray-500">${profile.consistencyIndex >= 80 ? 'Su comportamiento natural y adaptado están muy alineados, lo que sugiere un alto nivel de congruencia y comodidad en su entorno actual.' : profile.consistencyIndex >= 60 ? 'Existe una diferencia moderada entre su perfil natural y adaptado. Esto sugiere cierta adaptación al entorno.' : 'Existe una diferencia significativa entre su perfil natural y adaptado. Esto puede generar tensión o desgaste energético.'}</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-5 mt-4">
+          <h4 class="font-semibold text-gray-900 mb-2">Diferencias por Dimensión</h4>
+          ${['D','I','S','C'].map(d=>`<div class="flex justify-between text-sm py-1 border-b border-gray-100"><span class="${dimColors[d]} font-medium">${dimNames[d]}</span><span class="text-gray-500">Δ ${profile.difference[d]} puntos</span></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Balance de Energía -->
+  <div class="bg-white rounded-xl shadow p-8 mb-6 print-compact">
+    <h2 class="text-xl font-bold text-gray-900 mb-4 border-b pb-2">⚡ Balance de Energía Conductual</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-gray-50 rounded-xl p-5">
+        <h4 class="font-semibold mb-3">Orientación</h4>
+        <div class="space-y-3">
+          <div><div class="flex justify-between text-sm mb-1"><span>Orientación a Tareas (D+C)</span><span>${energy.taskOriented}%</span></div><div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-indigo-500 h-2.5 rounded-full" style="width:${energy.taskOriented}%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span>Orientación a Personas (I+S)</span><span>${energy.peopleOriented}%</span></div><div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-pink-500 h-2.5 rounded-full" style="width:${energy.peopleOriented}%"></div></div></div>
+        </div>
+      </div>
+      <div class="bg-gray-50 rounded-xl p-5">
+        <h4 class="font-semibold mb-3">Ritmo</h4>
+        <div class="space-y-3">
+          <div><div class="flex justify-between text-sm mb-1"><span>Ritmo Rápido (D+I)</span><span>${energy.fastPaced}%</span></div><div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-orange-500 h-2.5 rounded-full" style="width:${energy.fastPaced}%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span>Ritmo Moderado (S+C)</span><span>${energy.moderatePaced}%</span></div><div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-teal-500 h-2.5 rounded-full" style="width:${energy.moderatePaced}%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fortalezas y Áreas de Desarrollo -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+    <div class="bg-white rounded-xl shadow p-8 print-compact">
+      <h2 class="text-lg font-bold text-green-700 mb-4">✅ Fortalezas Principales</h2>
+      <ul class="space-y-2">${desc.strengths.map(s=>`<li class="flex items-start gap-2"><span class="text-green-500 mt-0.5">●</span><span class="text-gray-700 text-sm">${s}</span></li>`).join('')}</ul>
+    </div>
+    <div class="bg-white rounded-xl shadow p-8 print-compact">
+      <h2 class="text-lg font-bold text-amber-700 mb-4">🔧 Áreas de Desarrollo</h2>
+      <ul class="space-y-2">${desc.areasForDevelopment.map(a=>`<li class="flex items-start gap-2"><span class="text-amber-500 mt-0.5">●</span><span class="text-gray-700 text-sm">${a}</span></li>`).join('')}</ul>
+    </div>
+  </div>
+
+  <!-- Análisis Conductual -->
+  <div class="bg-white rounded-xl shadow p-8 mb-6 print-compact page-break">
+    <h2 class="text-xl font-bold text-gray-900 mb-4 border-b pb-2">🧠 Análisis Conductual Detallado</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-blue-50 rounded-xl p-5"><h4 class="font-semibold text-blue-800 mb-2">💬 Estilo de Comunicación</h4><p class="text-sm text-gray-700">${desc.communicationStyle}</p></div>
+      <div class="bg-purple-50 rounded-xl p-5"><h4 class="font-semibold text-purple-800 mb-2">👑 Estilo de Liderazgo</h4><p class="text-sm text-gray-700">${desc.leadershipStyle}</p></div>
+      <div class="bg-green-50 rounded-xl p-5"><h4 class="font-semibold text-green-800 mb-2">🎯 Toma de Decisiones</h4><p class="text-sm text-gray-700">${desc.decisionMaking}</p></div>
+      <div class="bg-red-50 rounded-xl p-5"><h4 class="font-semibold text-red-800 mb-2">🔥 Bajo Presión</h4><p class="text-sm text-gray-700">${desc.underPressure}</p></div>
+      <div class="bg-yellow-50 rounded-xl p-5"><h4 class="font-semibold text-yellow-800 mb-2">📈 Tendencias Conductuales</h4><p class="text-sm text-gray-700">${desc.behavioralTendencies}</p></div>
+      <div class="bg-indigo-50 rounded-xl p-5"><h4 class="font-semibold text-indigo-800 mb-2">👥 Rol en el Equipo</h4><p class="text-sm text-gray-700">${desc.teamRole}</p></div>
+    </div>
+  </div>
+
+  <!-- Motivadores y Ambiente -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+    <div class="bg-white rounded-xl shadow p-8 print-compact">
+      <h2 class="text-lg font-bold text-gray-900 mb-4">🚀 Motivadores Clave</h2>
+      <ul class="space-y-2">${desc.motivators.map(m=>`<li class="flex items-start gap-2"><span class="text-indigo-500 mt-0.5">▸</span><span class="text-gray-700 text-sm">${m}</span></li>`).join('')}</ul>
+    </div>
+    <div class="bg-white rounded-xl shadow p-8 print-compact">
+      <h2 class="text-lg font-bold text-gray-900 mb-4">🏢 Ambiente Ideal</h2>
+      <ul class="space-y-2">${desc.idealEnvironment.map(e=>`<li class="flex items-start gap-2"><span class="text-teal-500 mt-0.5">▸</span><span class="text-gray-700 text-sm">${e}</span></li>`).join('')}</ul>
+    </div>
+  </div>
+
+  <!-- Guía de Interacción -->
+  <div class="bg-white rounded-xl shadow p-8 mb-6 print-compact">
+    <h2 class="text-xl font-bold text-gray-900 mb-4 border-b pb-2">🤝 Guía de Interacción con Otros Perfiles</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      ${interactionGuide.map(g=>`<div class="border rounded-xl p-4"><h4 class="font-semibold text-gray-900 mb-1">${g.icon} ${g.type}</h4><p class="text-sm text-gray-600">${g.tip}</p></div>`).join('')}
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="bg-gray-100 rounded-xl p-6 text-center text-xs text-gray-500 mb-8 print-compact">
+    <p class="mb-2"><strong>Evaluación DISC - Informe de Perfil Conductual</strong></p>
+    <p>Este informe se basa en el modelo DISC de comportamiento y tiene fines de desarrollo personal y profesional. Los resultados representan tendencias conductuales, no capacidades ni valores de la persona. Se recomienda complementar con una sesión de retroalimentación profesional.</p>
+    <p class="mt-2">Generado el ${date} · Confidencial</p>
+  </div>
+  `;
+
+  showSection('report');
+}
+</script>
+</body>
+</html>
